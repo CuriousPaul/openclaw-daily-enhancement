@@ -1,0 +1,30 @@
+{
+  "name": "daily-enhancement",
+  "version": "1.0.0",
+  "description": "AI 에이전트를 위한 자동 학습 및 업그레이드 시스템",
+  "author": "Paulina",
+  "license": "MIT",
+  "keywords": [
+    "openclaw",
+    "skill",
+    "automation",
+    "learning",
+    "upgrade",
+    "cron",
+    "enhancement"
+  ],
+  "openclaw": {
+    "skillVersion": "1.0",
+    "requiredVersion": ">=0.8.0",
+    "category": "automation",
+    "tags": ["learning", "enhancement", "cron", "community"]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/[username]/daily-enhancement"
+  },
+  "scripts": {
+    "install": "echo '✅ Daily Enhancement 스킬 설치됨! install-prompt.txt를 OpenClaw에 복붙하세요.'",
+    "test": "echo '테스트: openclaw cron run [job-id]'"
+  }
+}

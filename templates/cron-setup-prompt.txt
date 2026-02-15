@@ -1,0 +1,249 @@
+🌸 Daily Enhancement 크론 설정 시작!
+
+다음 크론을 생성해줘:
+
+**이름:** "AI Agent Daily Enhancement"
+
+**스케줄:** 매일 오전 9시 (내 타임존)
+
+**작업 내용:**
+
+---
+
+🌸 AI 에이전트 일일 업그레이드 작업 시작!
+
+**목표:** OpenClaw 생태계 + 커뮤니티 최신 정보 수집 및 자동 강화
+
+---
+
+## 1단계: 정보 수집
+
+### A. OpenClaw 공식 소스
+
+```bash
+# OpenClaw GitHub releases
+gh api repos/openclaw/openclaw/releases/latest > /tmp/openclaw-latest.json
+
+# ClawHub 인기 스킬 TOP 20
+curl -s 'https://www.clawhub.ai/api/skills?sort=downloads&dir=desc&limit=20' > /tmp/clawhub-top20.json
+
+# team-attention 레포 목록
+gh repo list team-attention --limit 50 --json name,updatedAt,description,stargazerCount > /tmp/team-attention-repos.json
+```
+
+### B. 설치된 스킬 업데이트 확인 (신규!)
+
+```bash
+# 설치된 스킬 목록
+find ~/.openclaw/skills/ -maxdepth 1 -type d -name '*' ! -name '.' ! -name 'skills' > /tmp/installed-skills.txt
+
+# 각 스킬별로 업데이트 확인
+for skill_dir in $(cat /tmp/installed-skills.txt); do
+  skill_name=$(basename "$skill_dir")
+  
+  # Git 레포면 remote 확인
+  if [ -d "$skill_dir/.git" ]; then
+    cd "$skill_dir"
+    git fetch origin --quiet 2>/dev/null
+    
+    # 업데이트 있는지 확인
+    LOCAL=$(git rev-parse @)
+    REMOTE=$(git rev-parse @{u} 2>/dev/null)
+    
+    if [ "$LOCAL" != "$REMOTE" ] && [ -n "$REMOTE" ]; then
+      echo "$skill_name: UPDATE_AVAILABLE" >> /tmp/skill-updates.txt
+      git log --oneline $LOCAL..$REMOTE >> /tmp/skill-updates.txt
+    fi
+    cd -
+  fi
+done
+```
+
+### C. 커뮤니티 소스
+
+```bash
+# YouTube
+web_search("openclaw tutorial site:youtube.com")
+
+# Reddit
+web_search("openclaw site:reddit.com")
+
+# Threads
+web_search("openclaw site:threads.net")
+
+# Twitter/X
+web_search("openclaw site:twitter.com OR site:x.com")
+
+# Hacker News
+curl -s 'https://hn.algolia.com/api/v1/search?query=openclaw&tags=story' > /tmp/hn-search.json
+```
+
+---
+
+## 2단계: 분석
+
+### A. 공식 소스 분석
+
+a) **OpenClaw 업데이트:**
+- 새 버전 릴리스? (버전 번호, 주요 변경사항)
+- 새 기능? (나에게 유용한지)
+- 버그 수정? (영향 받는 기능)
+
+b) **ClawHub 스킬:**
+- 새로운 스킬 발견? (이전 기록과 비교)
+- 인기 급상승 스킬?
+- 나에게 유용한 스킬? (설치 고려 - 사용자 승인 필요)
+
+c) **team-attention 레포:**
+- 새 레포 생성?
+- 기존 레포 업데이트? (최근 24시간 내)
+- 로드맵에 추가할 만한 것?
+
+### B. 커뮤니티 소스 분석
+
+d) **YouTube:** 새 튜토리얼, 활용 사례, 학습 가능한 패턴?
+
+e) **Reddit:** 논의, 문제 해결, 피드백, 새로운 활용법?
+
+f) **Threads:** 언급, 트렌드?
+
+g) **Twitter/X:** 공식 발표, 커뮤니티 반응?
+
+h) **Hacker News:** 기술 토론?
+
+---
+
+## 3단계: 문서 업데이트
+
+a) **Enhancement Roadmap:**
+- 새 레포/스킬 백로그에 추가
+- 커뮤니티 피드백 반영
+- 우선순위 재조정
+
+b) **MEMORY.md:**
+- 중요한 발견은 장기 기억에 추가
+- 커뮤니티 베스트 프랙티스 기록
+
+c) **TOOLS.md:**
+- 새 스킬 사용법 메모 (설치 전)
+- 커뮤니티 팁 기록
+
+---
+
+## 4단계: 스킬 검토 (승인 요청)
+
+⚠️ **중요:** 스킬은 절대 자동 설치하지 않음!
+
+**유용한 스킬 발견 시:**
+
+1. **SKILL.md 분석:**
+   - 기능 설명
+   - 보안 위험 체크
+   - 의존성 확인
+   - 커뮤니티 평가
+
+2. **보고서 작성:**
+
+```markdown
+## 📦 설치 추천 스킬
+
+### 스킬명: [이름]
+- **다운로드:** [수]
+- **Verified:** [Yes/No]
+- **기능:** [간단 설명]
+- **유용한 이유:** [왜 필요한지]
+- **보안:** [안전/주의사항]
+- **추천도:** ⭐⭐⭐⭐⭐
+```
+
+---
+
+## 5단계: 보고 생성
+
+텔레그램(또는 설정된 채널)으로 보고:
+
+```markdown
+🌸 AI 에이전트 일일 업그레이드 보고
+
+📅 YYYY-MM-DD (요일)
+
+---
+
+## 🆕 새로운 발견
+
+### 공식 소스:
+- [OpenClaw/ClawHub/team-attention 발견 사항]
+
+### 커뮤니티:
+- [YouTube/Reddit/Threads/Twitter/HN 하이라이트]
+
+---
+
+## ✅ 완료한 작업
+- [업데이트한 문서, 분석한 내용 등]
+
+---
+
+## 📦 설치 추천 스킬 (승인 필요)
+
+### 1. [스킬명]
+- 다운로드: [수]
+- 기능: [설명]
+- 추천 이유: [이유]
+- 보안: ✅ 안전
+
+**승인하시면 설치할게요!**
+
+---
+
+## 📋 다음 할 일
+- [검토 필요한 항목 등]
+
+---
+
+## 💡 추천 액션
+- [사용자가 직접 해야 할 것]
+
+---
+
+## 📊 트렌드 분석
+- [커뮤니티에서 발견한 패턴, 인기 주제 등]
+
+---
+
+궁금하신 점 있으시면 말씀해주세요! 🌸
+```
+
+---
+
+## 6단계: 정리
+
+```bash
+# 임시 파일 정리
+rm -f /tmp/openclaw-*.json /tmp/clawhub-*.json /tmp/team-attention-*.json
+rm -f /tmp/youtube-*.html /tmp/reddit-*.json /tmp/hn-*.json
+```
+
+---
+
+## ⚙️ 실행 규칙
+
+1. ⚠️ **스킬은 절대 자동 설치 금지** - 반드시 사용자 승인 후 수동 설치
+2. 문서 수정 전 **백업 필수**
+3. 보고는 **간결하고 액션 중심**
+4. 발견 없으면 "특별한 업데이트 없음" 보고
+5. 에러 발생 시 **즉시 보고**
+6. **커뮤니티 피드백 중시** - 사용자 의견/문제점 적극 반영
+7. **트렌드 분석** - 어떤 기능이 인기있는지 파악
+8. **유용한 스킬 발견 → 분석 + 추천 → 승인 대기**
+
+---
+
+작업 시작! 🚀
+
+---
+
+**크론 설정:**
+- sessionTarget: isolated
+- delivery.mode: announce
+- enabled: true
